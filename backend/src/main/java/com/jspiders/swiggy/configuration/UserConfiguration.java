@@ -25,9 +25,10 @@ public class UserConfiguration {
 							"http://localhost:5500",
 							"https://swiggy-clone-enterprise.vercel.app"
 					)
-					.allowedMethods("GET","PUT","POST","DELETE")
+					.allowedMethods("GET","PUT","POST","DELETE","OPTIONS")
 					.allowedHeaders("*")
-					.allowCredentials(true);
+					.allowCredentials(true)
+					.maxAge(3600);
 			}
 		};
 	}

@@ -54,11 +54,17 @@ body{
     list-style: none;
     gap: 30px;
 }
-.navbar-listitem a{
-    text-decoration: none;
+.menu-content{
+    color: rgb(83, 82, 82);
+    border:none;
+    background-color: white;
+    font-size: 15px;
+    font-weight: 700;
+}
+.menu-links{
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     cursor: pointer;
 }
 #food-search{
@@ -76,21 +82,17 @@ body{
     font-weight: 700;
     color: rgb(179, 172, 172);
 }
-.menu-content{
-    font-weight:500;
-    color: rgb(71, 70, 70);
-}
 .nav-icon{
     color:black;
 }
 .menu-links:hover i,
-.menu-links:hover p,
+.menu-links:hover button,
 .fa-magnifying-glass:hover{
     cursor: pointer;
     color: #FF5200;
 }
 #food-name-head{
-    margin-top: 90px;
+    margin-top: 80px;
 }
 main{
     padding: 50px 30px;
@@ -117,6 +119,288 @@ main{
     border-color: black;
     box-shadow: 1px 1px 5px 1px rgb(185, 185, 185);
 }
+
+#ratingFilterBtn:hover {
+    border-color: black;
+}
+
+#ratingFilterBtn,
+#sortByBtn {
+    transition: 0.2s ease;
+}
+
+/* Applied filter button */
+
+#ratingFilterBtn.active,
+#sortByBtn.active {
+    background-color: #eae8e8;
+    border-color: #585757;
+    color: #000000;
+}
+
+/* Ratings popup background */
+
+.rating-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.rating-overlay.active {
+    display: flex;
+}
+
+/* Popup container */
+
+.rating-modal {
+    width: 100%;
+    max-width: 550px;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Popup header */
+
+.rating-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 22px;
+}
+
+.rating-modal-header h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #282c3f;
+}
+
+#closeRatingFilter {
+    border: none;
+    background-color: #f5f5f5;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Rating options */
+
+.rating-options {
+    padding: 5px 22px 35px;
+    min-height: 220px;
+}
+
+.rating-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    font-size: 18px;
+    color: #686b78;
+    cursor: pointer;
+}
+
+.rating-option:hover, .sort-option:hover{
+    color: black;
+}
+
+.rating-option input {
+    width: 20px;
+    height: 20px;
+    accent-color:#FF5200;
+    cursor: pointer;
+}
+
+/* Popup footer */
+
+.rating-modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 22px;
+    border-top: 1px solid #eeeeee;
+    gap: 15px;
+}
+
+#clearRatingFilter {
+    border: none;
+    background: transparent;
+    color: #686b78;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#clearRatingFilter.active, #clearSort.active{
+    color: #FF5200;
+}
+
+#applyRatingFilter {
+    background-color: #FF5200;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 35px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#applyRatingFilter:hover,#applySort:hover {
+    background-color: #ffffff;
+    color: #FF5200;
+    border: 1px solid #FF5200;
+    box-shadow: 2px 2px 1px #FF5200;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .rating-modal {
+        max-width: 80%;
+    }
+
+    .rating-modal-header h2 {
+        font-size: 20px;
+    }
+
+    .rating-option {
+        font-size: 16px;
+    }
+
+    #applyRatingFilter {
+        padding: 13px 25px;
+    }
+
+}
+
+/* Sort overlay */
+
+.sort-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.sort-overlay.active {
+    display: flex;
+}
+
+/* Sort popup */
+
+.sort-modal {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Header */
+
+.sort-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+}
+
+.sort-header h2 {
+    font-size: 22px;
+    color: #282c3f;
+}
+
+#closeSort {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #f5f5f5;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Options */
+
+.sort-options {
+    padding: 5px 22px 20px;
+}
+
+.sort-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 0;
+    color: #686b78;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.sort-option input {
+    width: 20px;
+    height: 20px;
+    accent-color: #FF5200;
+    cursor: pointer;
+}
+
+/* Footer */
+
+.sort-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 22px;
+    border-top: 1px solid #eeeeee;
+}
+
+#clearSort {
+    border: none;
+    background: transparent;
+    color: #686b78;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#clearSort.active{
+    color: #FF5200;
+}
+
+#applySort {
+    background: #FF5200;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 35px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+@media (max-width: 600px) {
+    .sort-modal {
+        max-width: 100%;
+    }
+}
+
 .loading-container {
     width: 100%;
     min-height: 300px;
@@ -147,14 +431,14 @@ main{
 }
 .food-container{
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    justify-content: space-between;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 24px;
     row-gap: 40px;
 }
 .food-card{
     height: auto;
-    width: 280px;
+    width: 100%;
+    min-width: 0;
     transition: 0.2s ease;
     cursor: pointer;
 }
@@ -165,8 +449,9 @@ main{
 }
 .food-img{
     height: 180px;
-    width: 280px;
+    width: 100%;
     border-radius: 15px;
+    object-fit: cover;
 }
 .food-details-container{
     padding: 10px 10px;
@@ -218,4 +503,298 @@ main{
 }
 .fa-cart-plus:hover{
     color: #FF5200 !important;
+}
+
+@media (max-width: 1024px) {
+
+    /* Navbar */
+    .navbar-items {
+        width: 75%;
+    }
+
+    .navbar-items > ul {
+        grid-template-columns: 1.8fr 1.2fr 0.8fr 0.5fr;
+        gap: 15px;
+    }
+
+    #navbar {
+        padding: 20px;
+    }
+
+    /* Food cards */
+    .food-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px 18px;
+    }
+
+    .food-img {
+        height: 170px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    #navbar {
+        height: 75px;
+        min-height: 75px;
+        padding: 10px 15px;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 50px;
+    }
+
+    #nav-logo{
+        flex-shrink: 0;
+    }
+
+    #swiggy-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .navbar-items {
+        width: auto;
+        height: 100%;
+        flex:1;
+        min-width: 0;
+    }
+
+    .navbar-items > ul {
+        display: grid;
+        grid-template-columns: minmax(130px, 2fr) auto auto auto;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        height: 100%;
+    }
+
+    #search-bar {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 5px;
+    }
+
+    #food-search {
+        width: 100%;
+        margin-left: 0;
+        height: 38px;
+        margin-left: 0;
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .menu-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        white-space: nowrap;
+    }
+
+    #Swiggy-corporate{
+        display: none;
+    }
+
+    .menu-links button{
+        display: none;
+    }
+
+    .menu-content {
+        font-size: 12px;
+    }
+
+    main {
+        padding: 90px 20px 40px;
+    }
+
+    #food-name-head {
+        margin-top: 0;
+    }
+
+    #filter-container {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .food-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+    }
+
+    .food-img {
+        height: 160px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    #app-name{
+        display: none;
+    }
+    #navbar {
+        padding: 10px;
+        gap: 30px;
+    }
+
+    #swiggy-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    #app-name {
+        font-size: 21px;
+    }
+
+    .navbar-items > ul {
+        gap: 10px 5px;
+    }
+
+    .menu-links {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .menu-links i {
+        font-size: 17px;
+    }
+
+    .menu-content {
+        font-size: 11px;
+    }
+
+    #food-search {
+        height: 38px;
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    main {
+        padding: 90px 14px 30px;
+    }
+
+    #category-description {
+        font-size: 14px;
+    }
+
+    #filter-container {
+        padding: 20px 0;
+        gap: 10px;
+    }
+
+    .filter-options {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    .food-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 10px;
+    }
+
+    .food-card:hover {
+        transform: none;
+    }
+
+    .food-img {
+        width: 100%;
+        height: 120px;
+        border-radius: 10px;
+    }
+
+    .food-details-container {
+        padding: 7px 4px;
+    }
+
+    .food-info {
+        gap: 5px;
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+
+    .food-price {
+        font-size: 13px;
+        padding-right: 0;
+    }
+
+    .food-description {
+        font-size: 12px;
+        padding: 5px 0;
+    }
+
+    .food-buttons-container {
+        padding-top: 8px;
+        gap: 5px;
+    }
+
+    .food-order-btn {
+        width: 75%;
+        padding: 7px 5px;
+        font-size: 11px;
+    }
+
+    .food-cart-btn {
+        width: 25%;
+    }
+
+    /* Rating popup */
+    .rating-modal {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .rating-modal-header {
+        padding: 18px;
+    }
+
+    .rating-options {
+        padding: 5px 18px 20px;
+    }
+
+    .rating-option {
+        font-size: 14px;
+    }
+
+    .rating-modal-footer {
+        padding: 12px 18px;
+    }
+
+    #applyRatingFilter {
+        padding: 12px 22px;
+        font-size: 14px;
+    }
+
+    /* Sort popup */
+    .sort-modal {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .sort-header {
+        padding: 18px;
+    }
+
+    .sort-options {
+        padding: 5px 18px 15px;
+    }
+
+    .sort-option {
+        font-size: 14px;
+        padding: 14px 0;
+    }
+
+    .sort-footer {
+        padding: 12px 18px;
+    }
+
+    #applySort {
+        padding: 12px 22px;
+        font-size: 14px;
+    }
+
 }

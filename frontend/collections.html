@@ -48,27 +48,21 @@
                         </div>
                     </li>
                     <li>
-                        <div class="menu-links">
-                            <a href="">
+                        <div class="menu-links" id="Swiggy-corporate">
                                 <i class="fa-solid fa-briefcase fa-lg nav-icon"></i>
-                                <p class="menu-content">Swiggy Corporate</p>
-                            </a>
+                                <button class="menu-content">Swiggy Corporate</button>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu-links" onclick="window.location.href='index.html?showLogin=true'">
+                            <i class="fa-regular fa-circle-user fa-xl nav-icon"></i>
+                            <button class="menu-content">Sign In</button>
                         </div>
                     </li>
                     <li>
                         <div class="menu-links">
-                            <a href="">
-                                <i class="fa-regular fa-circle-user fa-xl nav-icon"></i>
-                                <p class="menu-content">Sign In</p>
-                            </a>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="menu-links">
-                            <a href="">
-                                <i class="fa-solid fa-cart-shopping fa-lg nav-icon"></i>
-                                <p class="menu-content">Cart</p>
-                            </a>
+                            <i class="fa-solid fa-cart-shopping fa-lg nav-icon"></i>
+                            <button class="menu-content">Cart</button>
                         </div>
                     </li>
                 </ul>
@@ -81,13 +75,108 @@
             </div>
 
             <div id="filter-container">
-                <div class="filter-options">Filter <i class="fa-solid fa-sliders" style="color: rgb(69, 69, 69)"></i>
-                </div>
-                
-                <div class="filter-options">Ratings <i class="fa-solid fa-angle-down"
+                <!-- <div class="filter-options">Filter <i class="fa-solid fa-sliders" style="color: rgb(69, 69, 69)"></i>
+                </div> -->
+
+                <div class="filter-options" id="ratingFilterBtn">Ratings <i class="fa-solid fa-angle-down"
                         style="color: rgb(69, 69, 69);"></i></div>
-                <div class="filter-options">Sort By <i class="fa-solid fa-angle-down"
+                <div class="filter-options" id="sortByBtn">Sort By <i class="fa-solid fa-angle-down"
                         style="color: rgb(69, 69, 69)"></i></div>
+            </div>
+
+            <div class="rating-overlay" id="ratingOverlay">
+
+                <div class="rating-modal">
+
+                    <div class="rating-modal-header">
+                        <h2>Ratings</h2>
+
+                        <button type="button" id="closeRatingFilter">
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="rating-options">
+
+                        <label class="rating-option">
+                            <input type="checkbox" name="ratingFilter" value="any">
+                            <span>Ratings</span>
+                        </label>
+
+                        <label class="rating-option">
+                            <input type="checkbox" name="ratingFilter" value="4">
+                            <span>Ratings 4.0+</span>
+                        </label>
+
+                        <label class="rating-option">
+                            <input type="checkbox" name="ratingFilter" value="4.5">
+                            <span>Ratings 4.5+</span>
+                        </label>
+
+                    </div>
+
+                    <div class="rating-modal-footer">
+
+                        <button type="button" id="clearRatingFilter">
+                            Clear Filters
+                        </button>
+
+                        <button type="button" id="applyRatingFilter">
+                            Apply
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Sort By Popup -->
+            <div class="sort-overlay" id="sortOverlay">
+
+                <div class="sort-modal">
+
+                    <div class="sort-header">
+                        <h2>Sort By</h2>
+
+                        <button type="button" id="closeSort">
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="sort-options">
+
+                        <label class="sort-option" id="ratingSortOption">
+                            <span>Rating</span>
+                            <input type="radio" name="sortOption" value="rating">
+                        </label>
+
+                        <label class="sort-option">
+                            <span>Cost: Low to High</span>
+                            <input type="radio" name="sortOption" value="lowToHigh">
+                        </label>
+
+                        <label class="sort-option">
+                            <span>Cost: High to Low</span>
+                            <input type="radio" name="sortOption" value="highToLow">
+                        </label>
+
+                    </div>
+
+                    <div class="sort-footer">
+
+                        <button type="button" id="clearSort">
+                            Clear
+                        </button>
+
+                        <button type="button" id="applySort">
+                            Apply
+                        </button>
+
+                    </div>
+
+                </div>
+
             </div>
 
             <div class="food-container" id="foodContainer">
@@ -96,6 +185,7 @@
     </main>
 
     <script src="./js/collections.js"></script>
+    <script src="./js/Swiggy.js"></script>
 </body>
 
 </html>

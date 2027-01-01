@@ -37,6 +37,15 @@ function login()
     authsection.style.animationName = "signin-open";
     signinphno.focus();
 }
+
+window.addEventListener("DOMContentLoaded", () => {
+    const urlParams = new URLSearchParams(window.location.search);
+
+    if (urlParams.get("showLogin") === "true") {
+        login();
+    }
+});
+
 function mobilelogin(){
     var overlaycontainersm = document.querySelector(".overlay-container");
     var authsectionsm = document.querySelector(".auth-section");
