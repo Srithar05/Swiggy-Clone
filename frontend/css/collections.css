@@ -67,6 +67,10 @@ body{
     gap: 8px;
     cursor: pointer;
 }
+#searchBtn{
+    border: none;
+    background-color: white;
+}
 #food-search{
     height: 40px;
     width: 80%;
@@ -81,6 +85,21 @@ body{
 #food-search::placeholder{
     font-weight: 700;
     color: rgb(179, 172, 172);
+}
+.no-results-message {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 50px 15px;
+    text-align: center;
+    color: #686b78;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.no-results-message p + p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #999;
 }
 .nav-icon{
     color:black;
@@ -661,6 +680,10 @@ main{
     }
 
     .menu-links i {
+        font-size: 17px;
+    }
+
+    #searchBtn i{
         font-size: 17px;
     }
 

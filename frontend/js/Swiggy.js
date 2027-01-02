@@ -1,11 +1,11 @@
 /*Cold start the backend*/
-fetch("https://swiggy-clone-fg8k.onrender.com/user/start")
-    .then(response => {
-        console.log("Backend status:", response.status);
-    })
-    .catch(error => {
-        console.log("Backend is starting...");
-    });
+// fetch("https://swiggy-clone-fg8k.onrender.com/user/start")
+//     .then(response => {
+//         console.log("Backend status:", response.status);
+//     })
+//     .catch(error => {
+//         console.log("Backend is starting...");
+//     });
     
 function gotoDownload(){
     document.getElementById("side-navbar-open").style.left = "-50%";
@@ -347,17 +347,29 @@ function closelogin(){
     document.getElementById("signin-psw-label").classList.remove("label-error");
 }
 
+const homeSearch = document.getElementById("head-input-sub2");
+
+homeSearch.addEventListener("click", ()=>{
+    window.location.href = `collections.html?searchMode=true`;
+    document.getElementById("food-search").focus();
+})
+
 var foodleftarrow = document.getElementById("food-leftarrow")
 var foodrightarrow = document.getElementById("food-rightarrow")
 var foodlines = document.getElementById("food-lines-container")
 function foodscrollright(){
-    foodlines.scrollBy({left:480, behavior:"smooth"});
+    if(foodlines){
+        foodlines.scrollBy({left:480, behavior:"smooth"});
+    }
 }
 function foodscrollleft(){
-    foodlines.scrollBy({left:-480, behavior:"smooth"});
+    if(foodlines){
+        foodlines.scrollBy({left:-480, behavior:"smooth"});
+    }
 }
-foodlines.addEventListener("scroll",()=>{
-    if(foodlines.scrollLeft === 0)
+if (foodlines && foodleftarrow && foodrightarrow) {
+    foodlines.addEventListener("scroll",()=>{
+        if(foodlines.scrollLeft === 0)
     {
         foodleftarrow.style.opacity = 0.6;
     }
@@ -373,18 +385,23 @@ foodlines.addEventListener("scroll",()=>{
     {
         foodrightarrow.style.opacity = 1;
     }
-})
-
+    })
+}
 var groceryleftarrow = document.getElementById("grocery-leftarrow")
 var groceryrightarrow = document.getElementById("grocery-rightarrow")
 var grocerieslines = document.getElementById("main-groceries-container")
 function groceriesscrollright(){
-    grocerieslines.scrollBy({left:500, behavior:"smooth"});
+    if(grocerieslines){
+        grocerieslines.scrollBy({left:500, behavior:"smooth"});
+    }
 }
 function groceriesscrollleft(){
-    grocerieslines.scrollBy({left:-500, behavior:"smooth"});
+    if(grocerieslines){
+        grocerieslines.scrollBy({left:-500, behavior:"smooth"});
+    }
 }
-grocerieslines.addEventListener("scroll",()=>{
+if(grocerieslines && groceryrightarrow && groceryleftarrow){
+    grocerieslines.addEventListener("scroll",()=>{
     if(grocerieslines.scrollLeft === 0)
     {
         groceryleftarrow.style.opacity = 0.6;
@@ -401,7 +418,8 @@ grocerieslines.addEventListener("scroll",()=>{
     {
         groceryrightarrow.style.opacity = 1;
     }
-})
+    })
+}
 
 const categoryCards = document.querySelectorAll(".food-pic");
 categoryCards.forEach(card => {

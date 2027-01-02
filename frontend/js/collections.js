@@ -22,6 +22,41 @@ const ratingCheckboxes = document.querySelectorAll(
 let selectedRating = null;
 let appliedRating = null;
 
+const foodSearch = document.getElementById("food-search");
+const searchBtn = document.getElementById("searchBtn");
+
+let searchText = "";
+
+// Search while typing
+foodSearch.addEventListener("input", () => {
+
+    searchText = foodSearch.value.trim().toLowerCase();
+
+    filterFoodItems();
+
+});
+
+// Search when clicking search icon
+searchBtn.addEventListener("click", () => {
+
+    searchText = foodSearch.value.trim().toLowerCase();
+
+    filterFoodItems();
+
+});
+
+// Search when pressing Enter
+foodSearch.addEventListener("keydown", (event) => {
+
+    if (event.key === "Enter") {
+
+        searchText = foodSearch.value.trim().toLowerCase();
+
+        filterFoodItems();
+
+    }
+
+});
 
 // Loading function
 function showLoading(container) {
@@ -171,34 +206,75 @@ clearRatingFilter.addEventListener("click", () => {
 });
 
 
-// Actual rating filtering function
+// Search and rating filtering function
 function filterFoodItems() {
 
     const foodCards = foodContainer.querySelectorAll(".food-card");
 
+    let visibleCount = 0;
+
     foodCards.forEach(card => {
 
+        const itemName = card.querySelector("h3").textContent.toLowerCase();
+
         const rating = Number(card.dataset.rating);
+
+        const matchesSearch = itemName.includes(searchText);
+
+        let matchesRating;
 
         if (appliedRating === null) {
 
             // Show all food items
-            card.style.display = "";
+            matchesRating = true;
 
         } else if (appliedRating === "any") {
 
             // Show items having a valid rating
-            card.style.display = rating > 0 ? "" : "none";
+            matchesRating = rating > 0 ;
 
         } else {
 
             // Show items matching selected minimum rating
-            card.style.display =
-                rating >= Number(appliedRating) ? "" : "none";
+            matchesRating =
+                rating >= Number(appliedRating);
+
+        }
+
+        // Show or hide cards
+        if (matchesSearch && matchesRating) {
+
+            card.style.display = "";
+            visibleCount++;
+
+        } else {
+
+            card.style.display = "none";
 
         }
 
     });
+
+    // Show message when no matching items are found
+    let noResultsMessage = foodContainer.querySelector(".no-results-message");
+
+    if (!noResultsMessage) {
+
+        noResultsMessage = document.createElement("div");
+
+        noResultsMessage.classList.add("no-results-message");
+
+        noResultsMessage.innerHTML = `
+            <p>No related items found.</p>
+            <p>Please try another search.</p>
+        `;
+
+        foodContainer.appendChild(noResultsMessage);
+
+    }
+
+    noResultsMessage.style.display =
+        visibleCount === 0 ? "block" : "none";
 
 }
 

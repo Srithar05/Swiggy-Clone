@@ -43,14 +43,16 @@
                 <ul class="navbar-listitem">
                     <li>
                         <div id="search-bar">
-                            <i class="fa-solid fa-magnifying-glass fa-lg nav-icon"></i>
+                            <button type="button" id="searchBtn">
+                                <i class="fa-solid fa-magnifying-glass fa-xl nav-icon"></i>
+                            </button>
                             <input id="food-search" type="text" placeholder="Search for food">
                         </div>
                     </li>
                     <li>
                         <div class="menu-links" id="Swiggy-corporate">
-                                <i class="fa-solid fa-briefcase fa-lg nav-icon"></i>
-                                <button class="menu-content">Swiggy Corporate</button>
+                            <i class="fa-solid fa-briefcase fa-lg nav-icon"></i>
+                            <button class="menu-content" title="Comming Soon">Swiggy Corporate</button>
                         </div>
                     </li>
                     <li>
@@ -178,14 +180,12 @@
                 </div>
 
             </div>
-
-            <div class="food-container" id="foodContainer">
-            </div>
+        </div>
+        <div class="food-container" id="foodContainer">
         </div>
     </main>
 
     <script src="./js/collections.js"></script>
-    <script src="./js/Swiggy.js"></script>
 </body>
 
 </html>
